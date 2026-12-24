@@ -4,6 +4,12 @@ UNUC 的 Windows 与 Android 客户端。登录 UNUC 账户后可以同步套餐
 
 [下载最新版本](https://github.com/echo00023/unuc-sky-releases/releases/latest) · [历史版本和对应源码](https://github.com/echo00023/unuc-sky-releases/releases)
 
+## 下载 0.7.0
+
+[Windows 单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.0/UNUC-Sky-0.7.0-win-x64.exe) · [Android APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.0/UNUC-Sky-0.7.0-android-arm64.apk) · [完整对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.0/UNUC-Sky-0.7.0-source.tar.gz) · [版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.7.0)
+
+旧版用户请手动安装一次 0.7.0。后续版本可在应用内更新。[签名更新清单](latest.json) 由应用读取。
+
 ## 安装
 
 - **Windows 10/11 x64**　下载单文件 EXE，放在个人可写的本地目录。请确保已安装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。从旧版迁移时先右击托盘图标，选择「退出」。关闭窗口会让客户端留在托盘。
