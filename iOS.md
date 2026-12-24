@@ -1,10 +1,10 @@
 # UNUC Sky · iOS 自签测试版
 
-适用于 iOS / iPadOS 17 及以上 ARM64 设备。下载[本版 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.1/UNUC-Sky-0.7.1-ios-arm64.ipa) 和[校验文件](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.1/UNUC-Sky-0.7.1-ios-arm64.ipa.sha256)。IPA 已包含主应用和 VPN 扩展。若已有合适的签名材料和支持扩展的本机重签工具，可以只用手机操作，无需运行脚本或连接 Mac。原包的临时签名仅用于构建校验。
+适用于 iOS / iPadOS 17 及以上 ARM64 设备。下载[本版 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-ios-arm64.ipa) 和[校验文件](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-ios-arm64.ipa.sha256)。IPA 已包含主应用和 VPN 扩展。若已有合适的签名材料和支持扩展的本机重签工具，可以只用手机操作，无需运行脚本或连接 Mac。原包的临时签名仅用于构建校验。
 
 ## 在 iPhone 上重签
 
-1. 升级前先从系统设置断开旧版 UNUC Sky。用 Safari 下载 IPA 到「文件」。有本机 SHA-256 校验工具时，请先对照同名校验文件。
+1. 保持代理连接，用 Safari 下载 IPA 到「文件」。有本机 SHA-256 校验工具时，请先对照同名校验文件。完成下载后，再从系统设置断开旧版 UNUC Sky。
 2. 将原始 IPA 导入手机上的签名工具（如轻松签）。在本机选择有 Packet Tunnel 权限的签名身份。不要把证书私钥、密码、描述文件或重签后的 IPA 发送给他人或上传到网页。
 3. 请保留 `PlugIns/Tunnel.appex`，关闭「移除插件」「移除扩展」及随机修改 ID 等选项。不同工具的选项名称可能有差异。更新时沿用上次的团队、主应用 ID 和扩展 ID。
 4. 确认工具会先签扩展，再签主应用，并给两者使用匹配的描述文件。若工具自动处理，点一次签名即可。签好后安装，按 iOS 提示完成设备授权。若当前工具只能处理主应用，或证书缺少权限，请换用支持扩展和相应描述文件的签名方式。客户端无法补授权限。
@@ -29,7 +29,7 @@
 下载同一版本的 `resign.py`，或取源码包中的 `ios/resign.py`。与 IPA 放入同一目录后运行以下命令，按实际文件名替换。
 
 ```bash
-python3 resign.py UNUC-Sky-0.7.1-ios-arm64.ipa \
+python3 resign.py UNUC-Sky-0.7.2-ios-arm64.ipa \
   --app-profile App.mobileprovision \
   --tunnel-profile Tunnel.mobileprovision \
   --output Sky-Signed.ipa
@@ -40,6 +40,9 @@ python3 resign.py UNUC-Sky-0.7.1-ios-arm64.ipa \
 将已注册的 iPhone 或 iPad 连接至 Mac，在 Xcode 的 Devices and Simulators 窗口选择设备并添加重签后的 IPA。按设备提示启用开发者模式或信任开发者。请从 UNUC Sky 登录并首次连接，批准添加 VPN 配置。应用在连接时向扩展传递临时会话，不能在未启动应用的情况下直接从系统设置建立新连接。
 
 ## 使用与排错
+
+- 即使提示状态同步中，也可以直接选择节点、策略组成员或模式。客户端会向当前 VPN 扩展发送一次请求并核对账号与套餐。扩展未回复时，请查看「检查 VPN 扩展」的通信提示。
+- 若扩展持续无法回应，选择线路或模式后可确认「重连并应用选择」。这会短暂断开 VPN，期间流量可能直连。取消会保留当前连接。重连成功但扩展仍无回复时，实时速率和测速仍可能不可用。
 
 - 「自动登录」只在勾选后将会话放入本机钥匙串。启用 VPN 后，流量由独立的 Packet Tunnel 扩展处理。保持连接时重新打开应用会尝试接回当前会话。
 - 系统 VPN 已连接、网页也能正常打开时，先点「重试同步」。扩展通信中断期间会保留 VPN，并暂停显示未确认的速率。若无法恢复登录，可点「断开 VPN 并重试」，确认后会中断网络隧道，保留自动登录记录。也可以在系统设置中断开后重新进应用。
@@ -55,7 +58,7 @@ python3 resign.py UNUC-Sky-0.7.1-ios-arm64.ipa \
 ```bash
 swiftc ios/App/Installation.swift ios/Tests/InstallationTests.swift -o /tmp/sky-install && /tmp/sky-install
 swiftc ios/Shared/PacketRPC.swift ios/Tests/PacketRPCTests.swift -o /tmp/sky-rpc && /tmp/sky-rpc
-swiftc ios/App/Session.swift ios/Tests/RecoveryTests.swift -o /tmp/sky-recovery && /tmp/sky-recovery
+swiftc ios/Shared/PacketRPC.swift ios/App/Session.swift ios/Tests/RecoveryTests.swift -o /tmp/sky-recovery && /tmp/sky-recovery
 bash ios/build.sh
 python3 -m unittest discover -s ios -p 'test_*.py'
 (cd core && go test -timeout 30s -tags with_gvisor,with_low_memory -run '^TestDarwinPacketTunnel$' ./engine)

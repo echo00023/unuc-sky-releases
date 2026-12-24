@@ -2,25 +2,23 @@
 
 登录 UNUC 账户即可同步套餐、节点与分流配置，查看用量和公告。
 
-## 下载 0.7.1
+## 下载 0.7.2
 
 | 平台 | 安装包 | 升级方式 |
 | --- | --- | --- |
-| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.1/UNUC-Sky-0.7.1-ios-arm64.ipa) | 先断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
-| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.1/UNUC-Sky-0.7.1-win-x64.exe) | 从 0.7.0 起可在应用内更新 |
-| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.1/UNUC-Sky-0.7.1-android-arm64.apk) | 从 0.7.0 起可在应用内更新 |
+| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-ios-arm64.ipa) | 保持代理下载，完成后断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
+| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-win-x64.exe) | 先保持连接下载，旧版升级失败可手动安装 |
+| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-android-arm64.apk) | 先保持连接下载，旧版升级失败可手动安装 |
 
-[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.7.1) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.1/UNUC-Sky-0.7.1-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.1/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
+[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.7.2) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
 
 ### 用 iPhone 自签
 
 已有合适证书、描述文件和能同时签署主应用与扩展的手机工具时，可直接在 iPhone 上重签。请保留 Tunnel.appex，关闭移除插件和随机修改 ID 的选项。安装后可在「我的」或登录恢复页点「检查 VPN 扩展」，查看本机扩展、描述文件、系统 VPN 和通信状态。详见[手机重签步骤](https://github.com/echo00023/unuc-sky-releases/blob/main/iOS.md)。
 
-### iOS 连接恢复
+### iOS 策略切换
 
-重新打开应用时，如果系统 VPN 仍在运行，客户端会尝试恢复原来的连接。扩展暂时无法响应时可点「重试同步」。登录恢复页还可单独断开 VPN 并重试，保留自动登录记录。
-
-「我的 → 尝试隐藏 VPN 图标」默认关闭。开启后重新连接会排除 IPv4 路由 `0.0.0.0/31`。图标是否显示取决于系统。遇到网络异常请关闭此项并重连。
+VPN 已连上但状态尚未同步时，可以直接选择节点、策略组和模式。若扩展没有回应，可确认重连并应用刚才的选择。重连会短暂中断 VPN，期间流量可能直连。取消会保留当前连接。扩展持续无响应时，实时速率和测速可能无法显示。
 
 ## 安装
 
@@ -32,7 +30,7 @@
 
 从 0.7.0 起，应用启动时会检查 GitHub 上的签名清单。可在登录页或「我的 → 检查更新」查看版本说明，Windows 和 Android 的下载和安装分别确认。下载可取消。安装会中断连接，请先保存工作。
 
-Windows 保留原文件名，安装后重新打开。同目录的 `.bak` 是旧版本备份。Android 首次更新时，系统可能要求允许此来源安装应用。授权后回到客户端继续安装，安装完成后重新打开应用。Android 更新请求使用设备自身网络，需能访问 GitHub。
+Windows 保留原文件名，安装后重新打开。同目录的 `.bak` 是旧版本备份。Android 首次更新时，系统可能要求允许此来源安装应用。授权后回到客户端继续安装，安装完成后重新打开应用。从 0.7.2 起，连接状态下 Windows 检查和下载更新会使用本机内核端口，Android 会使用当前主策略组或全局组。直连模式仍按直连处理。请保持代理到下载和校验完成，旧版更新失败时，可用浏览器先下载完整安装包，再退出托盘或覆盖安装。
 
 iOS 通过同一份签名清单检查更新。在应用中打开官方发布页，下载新的 IPA，保持原团队和 Bundle ID 重新签名后安装。
 
