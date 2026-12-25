@@ -1,6 +1,6 @@
 # UNUC Sky · iOS 自签测试版
 
-适用于 iOS / iPadOS 17 及以上 ARM64 设备。下载[本版 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-ios-arm64.ipa) 和[校验文件](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-ios-arm64.ipa.sha256)。IPA 已包含主应用和 VPN 扩展。若已有合适的签名材料和支持扩展的本机重签工具，可以只用手机操作，无需运行脚本或连接 Mac。原包的临时签名仅用于构建校验。
+适用于 iOS / iPadOS 17 及以上 ARM64 设备。下载[本版 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-ios-arm64.ipa) 和[校验文件](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-ios-arm64.ipa.sha256)。IPA 已包含主应用和 VPN 扩展。若已有合适的签名材料和支持扩展的本机重签工具，可以只用手机操作，无需运行脚本或连接 Mac。原包的临时签名仅用于构建校验。
 
 ## 在 iPhone 上重签
 
@@ -29,7 +29,7 @@
 下载同一版本的 `resign.py`，或取源码包中的 `ios/resign.py`。与 IPA 放入同一目录后运行以下命令，按实际文件名替换。
 
 ```bash
-python3 resign.py UNUC-Sky-0.7.2-ios-arm64.ipa \
+python3 resign.py UNUC-Sky-0.7.3-ios-arm64.ipa \
   --app-profile App.mobileprovision \
   --tunnel-profile Tunnel.mobileprovision \
   --output Sky-Signed.ipa

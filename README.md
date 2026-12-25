@@ -2,15 +2,17 @@
 
 登录 UNUC 账户即可同步套餐、节点与分流配置，查看用量和公告。
 
-## 下载 0.7.2
+## 下载 0.7.3
+
+三端使用 [Mihomo 1.19.36](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36)。升级后请在「线路」页更新订阅，获取各条 REALITY 线路的兼容设置。
 
 | 平台 | 安装包 | 升级方式 |
 | --- | --- | --- |
-| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-ios-arm64.ipa) | 保持代理下载，完成后断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
-| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-win-x64.exe) | 先保持连接下载，旧版升级失败可手动安装 |
-| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-android-arm64.apk) | 先保持连接下载，旧版升级失败可手动安装 |
+| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-ios-arm64.ipa) | 保持代理下载，完成后断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
+| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-win-x64.exe) | 先保持连接下载，旧版升级失败可手动安装 |
+| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-android-arm64.apk) | 先保持连接下载，旧版升级失败可手动安装 |
 
-[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.7.2) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/UNUC-Sky-0.7.2-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.2/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
+[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.7.3) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
 
 ### 用 iPhone 自签
 
