@@ -2,17 +2,25 @@
 
 登录 UNUC 账户即可同步套餐、节点与分流配置，查看用量和公告。
 
-## 下载 0.7.3
+## 网络中心
+
+打开「网络中心」即可查看流量概览、实时连接、网络拓扑和流量地图。统计限于本机经 Sky 内核的流量，套餐用量以服务端记录为准。连接明细按需读取，目标默认隐藏。地图以已识别地区为参考，未知位置单独显示。
+
+首页支持 HTTPS 出口验证，可手动重试。使用完整分流时请更新订阅。若曾手动编辑配置，请先备份本地修改，再按需还原订阅默认配置。
+
+断开后可在「代理模式」的高级设置中开启广告过滤、直连 DNS 优选或 Windows 局域网旁路，默认全部关闭。
+
+## 下载 0.8.0
 
 三端使用 [Mihomo 1.19.36](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36)。升级后请在「线路」页更新订阅，获取各条 REALITY 线路的兼容设置。
 
 | 平台 | 安装包 | 升级方式 |
 | --- | --- | --- |
-| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-ios-arm64.ipa) | 保持代理下载，完成后断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
-| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-win-x64.exe) | 先保持连接下载，旧版升级失败可手动安装 |
-| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-android-arm64.apk) | 先保持连接下载，旧版升级失败可手动安装 |
+| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-ios-arm64.ipa) | 保持代理下载，完成后断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
+| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-win-x64.exe) | 先保持连接下载，旧版升级失败可手动安装 |
+| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-android-arm64.apk) | 先保持连接下载，旧版升级失败可手动安装 |
 
-[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.7.3) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/UNUC-Sky-0.7.3-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.7.3/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
+[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.8.0) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
 
 ### 用 iPhone 自签
 
@@ -34,7 +42,7 @@ VPN 已连上但状态尚未同步时，可以直接选择节点、策略组和�
 
 Windows 保留原文件名，安装后重新打开。同目录的 `.bak` 是旧版本备份。Android 首次更新时，系统可能要求允许此来源安装应用。授权后回到客户端继续安装，安装完成后重新打开应用。从 0.7.2 起，连接状态下 Windows 检查和下载更新会使用本机内核端口，Android 会使用当前主策略组或全局组。直连模式仍按直连处理。请保持代理到下载和校验完成，旧版更新失败时，可用浏览器先下载完整安装包，再退出托盘或覆盖安装。
 
-iOS 通过同一份签名清单检查更新。在应用中打开官方发布页，下载新的 IPA，保持原团队和 Bundle ID 重新签名后安装。
+iOS 通过同一份签名清单检查更新。从 0.8.0 起可在应用内下载、校验并分享 IPA。更早版本通过官方发布页下载。安装前仍需保持原团队和 Bundle ID，重新签署主应用和扩展。
 
 ## 文件校验
 
