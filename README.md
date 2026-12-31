@@ -2,6 +2,14 @@
 
 登录 UNUC 账户即可同步套餐、节点与分流配置，查看用量和公告。
 
+## 智能调度和自定义出口
+
+在「线路 → 策略组」点亮测速旁的「智能」按钮。连接后，Sky 按最近 8 次 HTTPS 探测的延迟、波动和请求失败率优选组内节点。手动选择成员将关闭该组调度。
+
+断开连接后，在「网络中心 → 代理」添加或批量导入 SOCKS5、HTTP、SSH 代理。选择检测入口，点「检测」查看出口 IP 和延迟，再点「绑定」选择节点。绑定线路的 TCP 流量先经过订阅节点，再从指定代理出站。绑定线路不支持 UDP，节点改名后需重新绑定。
+
+代理配置由本机密钥加密保存。SSH 支持密码认证，建议填写核对过的主机公钥。手动检测会通过所选路径访问 ipwho.is 或 api.ipify.org 查询公网 IP。
+
 ## 网络中心
 
 打开「网络中心」即可查看流量概览、实时连接、网络拓扑和流量地图。统计限于本机经 Sky 内核的流量，套餐用量以服务端记录为准。连接明细按需读取，目标默认隐藏。地图以已识别地区为参考，未知位置单独显示。
@@ -10,17 +18,17 @@
 
 断开后可在「代理模式」的高级设置中开启广告过滤、直连 DNS 优选或 Windows 局域网旁路，默认全部关闭。
 
-## 下载 0.8.0
+## 下载 0.8.1
 
 三端使用 [Mihomo 1.19.36](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36)。升级后请在「线路」页更新订阅，获取各条 REALITY 线路的兼容设置。
 
 | 平台 | 安装包 | 升级方式 |
 | --- | --- | --- |
-| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-ios-arm64.ipa) | 保持代理下载，完成后断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
-| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-win-x64.exe) | 先保持连接下载，旧版升级失败可手动安装 |
-| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-android-arm64.apk) | 先保持连接下载，旧版升级失败可手动安装 |
+| iOS / iPadOS 17+ ARM64 | [自签 IPA](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.1/UNUC-Sky-0.8.1-ios-arm64.ipa) | 保持代理下载，完成后断开旧版 VPN，再按[安装指南](iOS.md)重签主应用和扩展 |
+| Windows 10/11 x64 | [单文件 EXE](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.1/UNUC-Sky-0.8.1-win-x64.exe) | 先保持连接下载，旧版升级失败可手动安装 |
+| Android 8.0+ ARM64 | [APK](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.1/UNUC-Sky-0.8.1-android-arm64.apk) | 先保持连接下载，旧版升级失败可手动安装 |
 
-[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.8.0) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/UNUC-Sky-0.8.0-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.0/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
+[版本说明与 SHA-256](https://github.com/echo00023/unuc-sky-releases/releases/tag/v0.8.1) · [三端对应源码](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.1/UNUC-Sky-0.8.1-source.tar.gz) · [iOS 重签脚本](https://github.com/echo00023/unuc-sky-releases/releases/download/v0.8.1/resign.py) · [签名更新清单](latest.json) · [历史版本](https://github.com/echo00023/unuc-sky-releases/releases)
 
 ### 用 iPhone 自签
 
